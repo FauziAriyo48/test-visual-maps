@@ -1,12 +1,5 @@
 import { createClient } from "./client";
 
-export async function sendMagicLink(email: string, redirectTo: string) {
-  return createClient().auth.signInWithOtp({
-    email,
-    options: { emailRedirectTo: redirectTo },
-  });
-}
-
 export async function signInWithPassword(email: string, password: string) {
   return createClient().auth.signInWithPassword({ email, password });
 }
