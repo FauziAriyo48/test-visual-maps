@@ -220,6 +220,10 @@ export default function Home() {
           <span className="scroll-note">
             CHOOSE YOUR SESSION <b>↗</b>
           </span>
+          <nav className="footer-legal-links" aria-label="Informasi hukum">
+            <Link href="/privacy">Kebijakan Privasi</Link>
+            <Link href="/terms">Syarat dan Ketentuan</Link>
+          </nav>
         </footer>
       </main>
     </>

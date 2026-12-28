@@ -588,6 +588,23 @@ a:focus-visible {
   gap: 28px;
 }
 
+.footer-legal-links {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #eee9df99;
+  font-size: 8px;
+}
+
+.footer-legal-links a {
+  text-decoration: none;
+}
+
+.footer-legal-links a:hover {
+  color: #f5d35d;
+  text-decoration: underline;
+}
+
 .edition-picker button {
   display: flex;
   align-items: center;
@@ -1055,6 +1072,11 @@ a:focus-visible {
 
   .edition-picker {
     gap: 15px;
+  }
+
+  .footer-legal-links {
+    gap: 8px;
+    font-size: 7px;
   }
 
   .edition-picker button {
