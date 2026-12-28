@@ -1,13 +1,30 @@
-﻿import { createClient } from "./client";
+import { createClient } from "./client";
 
-export async function signUp(email: string, password: string) {
-  const supabase = createClient();
-  return supabase.auth.signUp({ email, password });
+export async function sendMagicLink(email: string, redirectTo: string) {
+  return createClient().auth.signInWithOtp({
+    email,
+    options: { emailRedirectTo: redirectTo },
+  });
 }
 
-export async function signIn(email: string, password: string) {
-  const supabase = createClient();
-  return supabase.auth.signInWithPassword({ email, password });
+export async function signInWithPassword(email: string, password: string) {
+  return createClient().auth.signInWithPassword({ email, password });
+}
+
+export async function signUpWithPassword(email: string, password: string, redirectTo: string) {
+  return createClient().auth.signUp({
+    email,
+    password,
+    options: { emailRedirectTo: redirectTo },
+  });
+}
+
+export async function sendPasswordReset(email: string, redirectTo: string) {
+  return createClient().auth.resetPasswordForEmail(email, { redirectTo });
+}
+
+export async function updatePassword(password: string) {
+  return createClient().auth.updateUser({ password });
 }
 
 export async function signOut() {

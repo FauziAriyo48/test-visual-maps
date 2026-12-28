@@ -1,8 +1,11 @@
 import { Suspense } from "react";
+import { connection } from "next/server";
 import { createClient } from "@/utils/supabase/server";
 import { cookies } from "next/headers";
+import Header from "../components/Header";
 
 async function Todos() {
+  await connection();
   const cookieStore = await cookies();
   const supabase = createClient(cookieStore);
 
@@ -35,11 +38,14 @@ async function Todos() {
 
 export default function Page() {
   return (
-    <main>
-      <h1>Todos</h1>
-      <Suspense fallback={<p>Loading...</p>}>
-        <Todos />
-      </Suspense>
-    </main>
+    <>
+      <Header />
+      <main className="flex-1 p-6">
+        <h1>Todos</h1>
+        <Suspense fallback={<p>Loading...</p>}>
+          <Todos />
+        </Suspense>
+      </main>
+    </>
   );
 }

@@ -12,12 +12,15 @@ export default function Header() {
   }, []);
 
   return (
-    <header className="border-b border-white/10 bg-black/40 px-6 py-3 flex justify-between items-center sticky top-0 z-50 backdrop-blur">
-      <Link href="/" className="font-bold">Rute Keliling Dunia</Link>
-      <div className="flex items-center gap-3">
+    <header className="sticky top-0 z-50 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-b border-white/10 bg-black/40 px-6 py-3 backdrop-blur">
+      <Link href="/" className="font-bold">Courtline Tennis</Link>
+      <nav aria-label="Main navigation" className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs">
+        <Link href="/maps" className="text-white/80 hover:text-white">World Map</Link>
+        <Link href="/learn-more" className="text-white/80 hover:text-white">Learn More</Link>
+        <Link href="/todos" className="text-white/80 hover:text-white">Todos</Link>
         {user ? (
           <>
-            <Link href="/finance" className="text-xs text-white/80 hover:text-white">Keuangan</Link>
+            <Link href="/finance" className="text-white/80 hover:text-white">Keuangan</Link>
             <button
               onClick={async () => { await signOut(); setUser(null); }}
               className="rounded-lg border border-white/20 bg-white/5 px-3 py-1 text-xs text-white/80 hover:bg-white/10"
@@ -28,12 +31,12 @@ export default function Header() {
         ) : (
           <Link
             href="/login"
-            className="rounded-lg bg-white text-black px-4 py-1 text-xs font-medium"
+            className="rounded-lg bg-white px-4 py-1 text-xs font-medium text-black"
           >
             Masuk
           </Link>
         )}
-      </div>
+      </nav>
     </header>
   );
 }

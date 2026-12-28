@@ -55,17 +55,10 @@ function ProductCopy({ version, index }: ProductCopyProps) {
 }
 
 export default function Home() {
-  const [isLoading, setIsLoading] = useState(true);
   const [active, setActive] = useState(0);
   const [incoming, setIncoming] = useState<number | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const timer = window.setTimeout(() => setIsLoading(false), 1250);
-
-    return () => window.clearTimeout(timer);
-  }, []);
 
   useEffect(() => {
     if (!menuOpen) {
@@ -124,26 +117,6 @@ export default function Home() {
 
   return (
     <>
-      <div
-        className={`court-loader ${isLoading ? "is-visible" : "is-hidden"}`}
-        role="status"
-        aria-live="polite"
-        aria-label="Loading tennis court"
-      >
-        <div className="loader-ball-stage" aria-hidden="true">
-          <div className="loader-ball">
-            <span />
-          </div>
-          <span className="loader-shadow" />
-        </div>
-        <p className="loader-kicker">COURTLINE TENNIS</p>
-        <p className="loader-title">PREPARING THE COURT</p>
-        <div className="loader-progress" aria-hidden="true">
-          <span />
-        </div>
-        <span className="loader-caption">LOADING SESSION</span>
-      </div>
-
       <main
         className={`can-page ${incoming !== null ? "is-transitioning" : ""}`}
         style={pageStyle}
@@ -193,6 +166,15 @@ export default function Home() {
                 </Link>
                 <Link href="/maps" onClick={() => setMenuOpen(false)}>
                   World Map
+                </Link>
+                <Link href="/todos" onClick={() => setMenuOpen(false)}>
+                  Todos
+                </Link>
+                <Link href="/finance" onClick={() => setMenuOpen(false)}>
+                  Keuangan
+                </Link>
+                <Link href="/login" onClick={() => setMenuOpen(false)}>
+                  Masuk
                 </Link>
               </nav>
             )}

@@ -55,6 +55,7 @@ insert into categories (name, icon) values
 on conflict do nothing;
 
 grant usage, select on all sequences in schema public to authenticated;
+grant select, insert, update, delete on table public.transactions to authenticated;
 `;
 
 const res = await fetch(
