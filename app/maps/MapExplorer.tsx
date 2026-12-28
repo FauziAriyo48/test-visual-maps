@@ -58,6 +58,7 @@ function getLocationErrorMessage(error: GeolocationPositionError) {
 export default function MapExplorer() {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<LeafletMap | null>(null);
+  const leafletRef = useRef<typeof import("leaflet") | null>(null);
   const markerRef = useRef<CircleMarker | null>(null);
   const userLocationMarkerRef = useRef<CircleMarker | null>(null);
   const accuracyCircleRef = useRef<Circle | null>(null);
@@ -69,6 +70,108 @@ export default function MapExplorer() {
   const [mapReady, setMapReady] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [mapError, setMapError] = useState<string | null>(null);
+  const [coordinateQuery, setCoordinateQuery] = useState("");
+  const [coordinateError, setCoordinateError] = useState<string | null>(null);
+
+  async function selectPoint(latitude: number, longitude: number) {
+    const map = mapRef.current;
+    const L = leafletRef.current;
+    if (!map || !L) {
+      return;
+    }
+
+    const coordinates: [number, number] = [latitude, longitude];
+
+    markerRef.current?.remove();
+    markerRef.current = L.circleMarker(coordinates, {
+      radius: 7,
+      color: "#f7f3df",
+      weight: 2,
+      fillColor: "#f5d35d",
+      fillOpacity: 1,
+    }).addTo(map);
+    userLocationMarkerRef.current?.remove();
+    userLocationMarkerRef.current = null;
+    accuracyCircleRef.current?.remove();
+    accuracyCircleRef.current = null;
+    setLocation(initialLocation);
+    setPoint({ latitude, longitude, elevation: null, status: "loading" });
+
+    elevationAbortRef.current?.abort();
+    const controller = new AbortController();
+    elevationAbortRef.current = controller;
+
+    try {
+      const response = await fetch(
+        `https://api.open-meteo.com/v1/elevation?latitude=${latitude}&longitude=${longitude}`,
+        { signal: controller.signal },
+      );
+
+      if (!response.ok) {
+        throw new Error("Elevation request failed");
+      }
+
+      const data: { elevation?: number[] } = await response.json();
+      const elevation = data.elevation?.[0];
+
+      if (typeof elevation !== "number" || !Number.isFinite(elevation)) {
+        throw new Error("Elevation unavailable");
+      }
+
+      if (!controller.signal.aborted) {
+        setPoint({ latitude, longitude, elevation, status: "success" });
+      }
+    } catch (error) {
+      if (
+        controller.signal.aborted ||
+        (error instanceof DOMException && error.name === "AbortError")
+      ) {
+        return;
+      }
+
+      setPoint({ latitude, longitude, elevation: null, status: "error" });
+    }
+  }
+
+  function searchCoordinates(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const parts = coordinateQuery.split(",").map((part) => part.trim());
+    const latitude = Number(parts[0]);
+    const longitude = Number(parts[1]);
+
+    if (
+      parts.length !== 2 ||
+      !parts[0] ||
+      !parts[1] ||
+      !Number.isFinite(latitude) ||
+      !Number.isFinite(longitude) ||
+      latitude < -90 ||
+      latitude > 90 ||
+      longitude < -180 ||
+      longitude > 180
+    ) {
+      setCoordinateError(
+        "Masukkan koordinat valid: lintang, bujur (contoh: -7.639465, 112.552957).",
+      );
+      return;
+    }
+
+    setCoordinateError(null);
+    mapRef.current?.flyTo([latitude, longitude], Math.max(mapRef.current.getZoom(), 13), {
+      duration: 0.8,
+    });
+    void selectPoint(latitude, longitude);
+  }
+
+  function clearSelectedPoint() {
+    elevationAbortRef.current?.abort();
+    elevationAbortRef.current = null;
+    markerRef.current?.remove();
+    markerRef.current = null;
+    setPoint(initialPoint);
+    setCoordinateQuery("");
+    setCoordinateError(null);
+  }
 
   useEffect(() => {
     let cancelled = false;
@@ -90,6 +193,7 @@ export default function MapExplorer() {
           zoomControl: false,
         });
 
+        leafletRef.current = L;
         L.control.zoom({ position: "bottomright" }).addTo(map);
 
         topoRef.current = L.tileLayer(
@@ -111,60 +215,10 @@ export default function MapExplorer() {
         );
 
         topoRef.current.addTo(map);
-        map.on("click", async (event) => {
+        map.on("click", (event) => {
           const latitude = Number(event.latlng.lat.toFixed(5));
           const longitude = Number(event.latlng.lng.toFixed(5));
-
-          markerRef.current?.remove();
-          markerRef.current = L.circleMarker([latitude, longitude], {
-            radius: 7,
-            color: "#f7f3df",
-            weight: 2,
-            fillColor: "#f5d35d",
-            fillOpacity: 1,
-          }).addTo(map);
-          setPoint({ latitude, longitude, elevation: null, status: "loading" });
-
-          elevationAbortRef.current?.abort();
-          const controller = new AbortController();
-          elevationAbortRef.current = controller;
-
-          try {
-            const response = await fetch(
-              `https://api.open-meteo.com/v1/elevation?latitude=${latitude}&longitude=${longitude}`,
-              { signal: controller.signal },
-            );
-
-            if (!response.ok) {
-              throw new Error("Elevation request failed");
-            }
-
-            const data: { elevation?: number[] } = await response.json();
-            const elevation = data.elevation?.[0];
-
-            if (typeof elevation !== "number" || !Number.isFinite(elevation)) {
-              throw new Error("Elevation unavailable");
-            }
-
-            if (!controller.signal.aborted && !cancelled) {
-              setPoint({ latitude, longitude, elevation, status: "success" });
-            }
-          } catch (error) {
-            if (
-              controller.signal.aborted ||
-              cancelled ||
-              (error instanceof DOMException && error.name === "AbortError")
-            ) {
-              return;
-            }
-
-            setPoint({
-              latitude,
-              longitude,
-              elevation: null,
-              status: "error",
-            });
-          }
+          void selectPoint(latitude, longitude);
         });
 
         mapRef.current = map;
@@ -190,6 +244,7 @@ export default function MapExplorer() {
       elevationAbortRef.current?.abort();
       mapRef.current?.remove();
       mapRef.current = null;
+      leafletRef.current = null;
       userLocationMarkerRef.current = null;
       accuracyCircleRef.current = null;
     };
@@ -375,6 +430,33 @@ export default function MapExplorer() {
           </button>
         </div>
 
+        <form className="map-coordinate-search" onSubmit={searchCoordinates}>
+          <label htmlFor="coordinate-search">CARI KOORDINAT</label>
+          <div className="map-coordinate-controls">
+            <input
+              id="coordinate-search"
+              type="text"
+              inputMode="decimal"
+              placeholder="-7.63946552173663, 112.55295736870912"
+              value={coordinateQuery}
+              onChange={(event) => {
+                setCoordinateQuery(event.target.value);
+                setCoordinateError(null);
+              }}
+              aria-describedby={coordinateError ? "coordinate-error" : undefined}
+              aria-invalid={coordinateError ? "true" : undefined}
+            />
+            <button type="submit" disabled={!mapReady}>
+              CARI
+            </button>
+          </div>
+          {coordinateError && (
+            <small id="coordinate-error" className="map-location-error" role="alert">
+              {coordinateError}
+            </small>
+          )}
+        </form>
+
         <aside className="map-info" aria-live="polite">
           <span className="map-info-label">{pointLabel}</span>
           {mapError && (
@@ -403,6 +485,14 @@ export default function MapExplorer() {
                 {point.latitude.toFixed(5)}°, {point.longitude.toFixed(5)}°
               </strong>
               <small>{pointMessage}</small>
+              <button
+                className="map-clear-point"
+                type="button"
+                onClick={clearSelectedPoint}
+                aria-label="Hapus titik koordinat yang dipilih"
+              >
+                HAPUS TITIK
+              </button>
             </>
           )}
         </aside>

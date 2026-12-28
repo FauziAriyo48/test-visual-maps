@@ -268,7 +268,7 @@ export default function FinancePage() {
               {transactions.map((t) => (
                 <li key={t.id} className="flex flex-col gap-3 rounded-lg border border-white/10 bg-white/5 p-3 sm:flex-row sm:items-center sm:justify-between">
                   <div className="min-w-0">
-                    <div className="break-words font-medium">{t.description ?? "(tanpa keterangan)"}</div>
+                    <div className="wrap-break-word font-medium">{t.description ?? "(tanpa keterangan)"}</div>
                     <div className="text-xs text-white/50">{new Date(t.created_at).toLocaleString("id-ID")}</div>
                   </div>
                   <div className="flex flex-wrap items-center gap-2 sm:shrink-0">

@@ -974,6 +974,79 @@ a:focus-visible {
   opacity: 0.55;
 }
 
+.map-coordinate-search {
+  position: absolute;
+  z-index: 1000;
+  top: 145px;
+  left: 50%;
+  display: flex;
+  width: min(480px, calc(100% - 36px));
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px;
+  border: 1px solid #eee9df38;
+  border-radius: 7px;
+  background: #0b1514e8;
+  box-shadow: 0 8px 26px #0006;
+  transform: translateX(-50%);
+  backdrop-filter: blur(12px);
+}
+
+.map-coordinate-search label {
+  color: #eee9dba8;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.map-coordinate-controls {
+  display: flex;
+  gap: 6px;
+}
+
+.map-coordinate-controls input {
+  width: 100%;
+  min-width: 0;
+  padding: 9px 10px;
+  border: 1px solid #eee9df38;
+  border-radius: 4px;
+  outline: none;
+  background: #ffffff0c;
+  color: #f4f1e9;
+  font: inherit;
+  font-size: 11px;
+}
+
+.map-coordinate-controls input:focus {
+  border-color: #f5d35d;
+}
+
+.map-coordinate-controls input::placeholder {
+  color: #eee9df75;
+}
+
+.map-coordinate-controls button {
+  padding: 0 13px;
+  border: 0;
+  border-radius: 4px;
+  background: #f5d35d;
+  color: #17201d;
+  cursor: pointer;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.map-coordinate-controls button:disabled {
+  cursor: wait;
+  opacity: 0.55;
+}
+
+.map-coordinate-search small {
+  font-size: 9px;
+  line-height: 1.4;
+}
+
 .map-info {
   position: absolute;
   z-index: 1000;
@@ -997,6 +1070,25 @@ a:focus-visible {
 .map-info small {
   color: #eee9dfb3;
   font-size: 9px;
+}
+
+.map-clear-point {
+  align-self: flex-start;
+  margin-top: 2px;
+  padding: 6px 8px;
+  border: 1px solid #eee9df55;
+  border-radius: 3px;
+  background: transparent;
+  color: #eee9dfc7;
+  cursor: pointer;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.map-clear-point:hover {
+  border-color: #f5d35d;
+  color: #f5d35d;
 }
 
 .map-location-success {
@@ -1144,6 +1236,10 @@ a:focus-visible {
   .map-tools button {
     padding: 8px 7px;
     font-size: 7px;
+  }
+
+  .map-coordinate-search {
+    top: 125px;
   }
 
   .map-info {
