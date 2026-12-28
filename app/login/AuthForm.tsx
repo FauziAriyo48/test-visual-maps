@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { sendPasswordReset, signInWithPassword, signUpWithPassword } from "@/utils/supabase/auth";
+import { sendPasswordReset, signInWithGoogle, signInWithPassword, signUpWithPassword } from "@/utils/supabase/auth";
 
 type AuthMode = "sign-in" | "sign-up" | "reset-password";
 type Notice = { title: string; message: string } | null;
@@ -34,6 +34,7 @@ export default function AuthForm() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
+  const [googleBusy, setGoogleBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<Notice>(null);
 
@@ -96,6 +97,23 @@ export default function AuthForm() {
       setError(cause instanceof Error ? getEmailError(cause.message) : "Permintaan gagal. Silakan coba lagi.");
     } finally {
       setBusy(false);
+    }
+  }
+
+  async function handleGoogleSignIn() {
+    setGoogleBusy(true);
+    setError(null);
+
+    try {
+      const callbackUrl = `${window.location.origin}/auth/callback`;
+      const { error: authError } = await signInWithGoogle(callbackUrl);
+      if (authError) {
+        setError(authError.message);
+        setGoogleBusy(false);
+      }
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "Gagal memulai login Google.");
+      setGoogleBusy(false);
     }
   }
 
@@ -162,6 +180,24 @@ export default function AuthForm() {
       <div className="flex flex-col gap-2 border-t border-white/10 pt-4">
         {mode === "sign-in" && (
           <>
+            <div className="relative flex items-center justify-center" aria-hidden="true">
+              <span className="absolute inset-x-0 border-t border-white/10" />
+              <span className="relative bg-[#151915] px-3 text-xs text-white/50">atau</span>
+            </div>
+            <button
+              type="button"
+              onClick={() => void handleGoogleSignIn()}
+              disabled={busy || googleBusy}
+              className="flex items-center justify-center gap-3 rounded-lg border border-white/20 bg-white px-4 py-3 font-medium text-gray-800 hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              <svg aria-hidden="true" viewBox="0 0 48 48" className="h-5 w-5">
+                <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5Z" transform="translate(0 4)" />
+                <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.73 7.18l7.66 5.95c4.47-4.13 7.11-10.2 7.11-17.6Z" transform="translate(0 -1)" />
+                <path fill="#FBBC05" d="M10.53 28.59a14.4 14.4 0 0 1 0-9.18l-7.98-6.19a23.9 23.9 0 0 0 0 21.56l7.98-6.19Z" transform="translate(0 -1)" />
+                <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.9-5.8l-7.66-5.95c-2.13 1.43-4.86 2.28-8.24 2.28-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48Z" transform="translate(0 -4)" />
+              </svg>
+              {googleBusy ? "Mengalihkan ke Google..." : "Masuk dengan Google"}
+            </button>
             <button type="button" onClick={() => changeMode("sign-up")} className={secondaryButtonClass}>
               Buat akun baru
             </button>

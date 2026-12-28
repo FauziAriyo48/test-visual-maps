@@ -11,6 +11,13 @@ export async function signInWithPassword(email: string, password: string) {
   return createClient().auth.signInWithPassword({ email, password });
 }
 
+export async function signInWithGoogle(redirectTo: string) {
+  return createClient().auth.signInWithOAuth({
+    provider: "google",
+    options: { redirectTo },
+  });
+}
+
 export async function signUpWithPassword(email: string, password: string, redirectTo: string) {
   return createClient().auth.signUp({
     email,

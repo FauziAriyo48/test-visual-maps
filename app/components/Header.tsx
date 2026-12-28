@@ -2,14 +2,40 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { getUser, signOut } from "@/utils/supabase/auth";
 
 export default function Header() {
+  const router = useRouter();
   const [user, setUser] = useState<{ email?: string } | null>(null);
+  const [isSigningOut, setIsSigningOut] = useState(false);
+  const [signOutError, setSignOutError] = useState<string | null>(null);
 
   useEffect(() => {
     getUser().then((u) => setUser(u));
   }, []);
+
+  async function handleSignOut() {
+    if (!window.confirm("Apakah Anda yakin ingin keluar?")) return;
+
+    setIsSigningOut(true);
+    setSignOutError(null);
+
+    try {
+      const { error } = await signOut();
+      if (error) {
+        setSignOutError(error.message);
+        setIsSigningOut(false);
+        return;
+      }
+
+      setUser(null);
+      router.replace("/login");
+    } catch (cause) {
+      setSignOutError(cause instanceof Error ? cause.message : "Gagal keluar dari akun.");
+      setIsSigningOut(false);
+    }
+  }
 
   return (
     <header className="sticky top-0 z-50 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-b border-white/10 bg-black/40 px-6 py-3 backdrop-blur">
@@ -22,10 +48,12 @@ export default function Header() {
           <>
             <Link href="/finance" className="text-white/80 hover:text-white">Keuangan</Link>
             <button
-              onClick={async () => { await signOut(); setUser(null); }}
-              className="rounded-lg border border-white/20 bg-white/5 px-3 py-1 text-xs text-white/80 hover:bg-white/10"
+              type="button"
+              onClick={() => void handleSignOut()}
+              disabled={isSigningOut}
+              className="rounded-lg border border-white/20 bg-white/5 px-3 py-1 text-xs text-white/80 hover:bg-white/10 disabled:cursor-wait disabled:opacity-50"
             >
-              Keluar
+              {isSigningOut ? "Keluar..." : "Keluar"}
             </button>
           </>
         ) : (
@@ -37,6 +65,11 @@ export default function Header() {
           </Link>
         )}
       </nav>
+      {signOutError && (
+        <p className="w-full text-right text-xs text-red-400" role="alert">
+          Gagal keluar: {signOutError}
+        </p>
+      )}
     </header>
   );
 }
