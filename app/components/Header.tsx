@@ -122,15 +122,13 @@ export default function Header({ variant = "default", label }: HeaderProps) {
             <Link href="/maps" onClick={() => setMenuOpen(false)}>World Map</Link>
             <Link href="/learn-more" onClick={() => setMenuOpen(false)}>Learn More</Link>
             <Link href="/todos" onClick={() => setMenuOpen(false)}>Todos</Link>
+            <Link href="/finance" onClick={() => setMenuOpen(false)}>Keuangan</Link>
             {authLoading ? (
               <span className="site-menu-status" role="status">Memeriksa sesi...</span>
             ) : user ? (
-              <>
-                <Link href="/finance" onClick={() => setMenuOpen(false)}>Keuangan</Link>
-                <button type="button" onClick={() => void handleSignOut()} disabled={isSigningOut}>
-                  {isSigningOut ? "Keluar..." : "Keluar"}
-                </button>
-              </>
+              <button type="button" onClick={() => void handleSignOut()} disabled={isSigningOut}>
+                {isSigningOut ? "Keluar..." : "Keluar"}
+              </button>
             ) : (
               <Link href="/login" onClick={() => setMenuOpen(false)}>Masuk</Link>
             )}
