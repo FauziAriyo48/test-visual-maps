@@ -1624,7 +1624,7 @@ a:focus-visible {
   .learn-page {
     min-height: 100dvh;
     height: auto;
-    overflow-y: auto;
+    overflow-y: visible;
   }
 
   .learn-nav {
@@ -1719,7 +1719,7 @@ a:focus-visible {
 .learn-page {
   min-height: 100svh;
   overflow-x: clip;
-  overflow-y: auto;
+  overflow-y: visible;
 }
 
 .learn-page > .site-header--learn {
@@ -1869,6 +1869,8 @@ a:focus-visible {
   .learn-page {
     min-height: 100dvh;
     min-height: 100svh;
+    height: auto;
+    overflow-y: visible;
   }
 
   .learn-content {
@@ -1937,6 +1939,51 @@ a:focus-visible {
   flex: 1;
   justify-content: center;
   padding: clamp(14px, 2.6vh, 28px) clamp(14px, 3vw, 42px);
+}
+
+.workspace-auth-state {
+  display: grid;
+  min-height: 0;
+  flex: 1;
+  place-items: center;
+  padding: 24px;
+  color: #f4f1e9;
+  text-align: center;
+}
+
+.workspace-login-card {
+  width: min(440px, 100%);
+  padding: clamp(24px, 5vw, 42px);
+  border: 1px solid #ffffff1c;
+  border-radius: 16px;
+  background: #111713e8;
+  box-shadow: 0 24px 80px #0004;
+}
+
+.workspace-login-card h1 {
+  margin: 12px 0 10px;
+  font-size: clamp(22px, 4vw, 30px);
+  font-weight: 600;
+  letter-spacing: -0.7px;
+}
+
+.workspace-login-card p {
+  margin: 0 0 24px;
+  color: #eee9dfad;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.workspace-login-card .workspace-save-button {
+  display: inline-flex;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.workspace-error {
+  max-width: 180px;
+  color: #fca5a5;
+  font-size: 9px;
 }
 
 .workspace-shell {

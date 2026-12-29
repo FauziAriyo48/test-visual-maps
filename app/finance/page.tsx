@@ -38,7 +38,7 @@ type PaymentSchedule = {
 };
 
 const formatAmount = (amount: number) =>
-  `Rp ${amount.toLocaleString("en-US", { maximumFractionDigits: 2 })}`;
+  `Rp ${amount.toLocaleString("id-ID", { maximumFractionDigits: 2 })}`;
 
 export default function FinancePage() {
   const [user, setUser] = useState<User | null>(null);
@@ -385,9 +385,9 @@ export default function FinancePage() {
             {accounts.length === 0 ? (
               <p className="rounded-lg bg-white/5 p-4 text-sm text-white/60">Belum ada rekening. Tambahkan rekening di bawah.</p>
             ) : (
-              <div className="overflow-x-auto rounded-xl border border-white/10">
-                <table className="w-full min-w-[600px] text-left text-sm">
-                  <thead className="bg-white/10 text-white/60">
+              <div className="overflow-x-auto rounded-xl border border-white/10 bg-[#111713]/80 shadow-lg shadow-black/10">
+                <table className="w-full min-w-[600px] border-collapse text-left text-sm">
+                  <thead className="bg-white/[0.06] text-xs uppercase tracking-wider text-white/55">
                     <tr>
                       <th scope="col" className="px-4 py-3 font-medium">Rekening</th>
                       <th scope="col" className="px-4 py-3 text-right font-medium">Saldo awal</th>
@@ -408,7 +408,7 @@ export default function FinancePage() {
                       const openingBalance = account.balance ?? 0;
 
                       return (
-                        <tr key={account.id} className="border-t border-white/10">
+                        <tr key={account.id} className="border-t border-white/10 transition-colors hover:bg-white/[0.04]">
                           <th scope="row" className="px-4 py-3 font-medium">{account.name}</th>
                           <td className="px-4 py-3 text-right">{formatAmount(openingBalance)}</td>
                           <td className="px-4 py-3 text-right text-green-400">+{formatAmount(accountIncome)}</td>
@@ -553,9 +553,9 @@ export default function FinancePage() {
             {paymentSchedules.length === 0 ? (
               <p className="rounded-lg bg-white/5 p-4 text-sm text-white/50">Belum ada jadwal pembayaran.</p>
             ) : (
-              <div className="overflow-x-auto rounded-xl border border-white/10">
-                <table className="w-full min-w-[680px] text-left text-sm">
-                  <thead className="bg-white/10 text-white/60"><tr>
+              <div className="overflow-x-auto rounded-xl border border-white/10 bg-[#111713]/80 shadow-lg shadow-black/10">
+                <table className="w-full min-w-[680px] border-collapse text-left text-sm">
+                  <thead className="bg-white/[0.06] text-xs uppercase tracking-wider text-white/55"><tr>
                     <th scope="col" className="px-4 py-3 font-medium">Pembayaran</th>
                     <th scope="col" className="px-4 py-3 font-medium">Jatuh tempo</th>
                     <th scope="col" className="px-4 py-3 font-medium">Frekuensi</th>
@@ -566,7 +566,7 @@ export default function FinancePage() {
                     const due = new Date(`${schedule.due_date}T00:00:00`);
                     const overdue = due < new Date(new Date().toDateString());
                     const account = accounts.find((item) => item.id === schedule.account_id);
-                    return <tr key={schedule.id} className="border-t border-white/10">
+                    return <tr key={schedule.id} className="border-t border-white/10 transition-colors hover:bg-white/[0.04]">
                       <th scope="row" className="px-4 py-3 font-medium">{schedule.title}<span className="mt-1 block text-xs font-normal text-white/40">{account?.name ?? "Rekening belum dipilih"}</span></th>
                       <td className={`whitespace-nowrap px-4 py-3 ${overdue ? "text-red-300" : "text-white/70"}`}>{due.toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" })}{overdue && <span className="ml-2 text-[10px]">Terlambat</span>}</td>
                       <td className="px-4 py-3 text-white/60">{schedule.frequency === "monthly" ? "Bulanan" : "Sekali"}</td>
@@ -587,9 +587,9 @@ export default function FinancePage() {
             {transactions.length === 0 ? (
               <p className="text-white/50">Belum ada transaksi.</p>
             ) : (
-              <div className="overflow-x-auto rounded-xl border border-white/10">
-                <table className="w-full min-w-[760px] text-left text-sm">
-                  <thead className="bg-white/10 text-white/60">
+              <div className="overflow-x-auto rounded-xl border border-white/10 bg-[#111713]/80 shadow-lg shadow-black/10">
+                <table className="w-full min-w-[760px] border-collapse text-left text-sm">
+                  <thead className="bg-white/[0.06] text-xs uppercase tracking-wider text-white/55">
                     <tr>
                       <th scope="col" className="px-4 py-3 font-medium">Tanggal</th>
                       <th scope="col" className="px-4 py-3 font-medium">Keterangan</th>
@@ -604,7 +604,7 @@ export default function FinancePage() {
                       const account = accounts.find((item) => item.id === transaction.account_id);
 
                       return (
-                        <tr key={transaction.id} className="border-t border-white/10">
+                        <tr key={transaction.id} className="border-t border-white/10 transition-colors hover:bg-white/[0.04]">
                           <td className="whitespace-nowrap px-4 py-3 text-white/60">
                             {new Date(transaction.created_at).toLocaleDateString("id-ID")}
                           </td>
