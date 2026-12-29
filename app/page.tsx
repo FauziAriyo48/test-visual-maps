@@ -1,27 +1,28 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import type { CSSProperties } from "react";
+import Header from "./components/Header";
 
 const versions = [
   {
-    name: "Day Court",
-    kicker: "MORNING SESSION",
-    description: "Bright courts, clean lines, and a fresh first serve.",
-    image: "/pagi.jpeg",
+    name: "Mode Siang",
+    kicker: "MULAI HARI DENGAN TERATUR",
+    description: "Ruang yang cerah dan tenang untuk menyusun rencana serta prioritas harian.",
+    image: "/bg1.png",
     accent: "#f5d35d",
   },
   {
-    name: "Night Court",
-    kicker: "UNDER THE LIGHTS",
-    description: "The match continues when the floodlights come on.",
-    image: "/malam.jpeg",
+    name: "Mode Malam",
+    kicker: "RAPIKAN HARI, SIAPKAN ESOK",
+    description: "Tempat yang nyaman untuk menuntaskan hari ini dan menyiapkan hari esok.",
+    image: "/bg2.png",
     accent: "#78b7ee",
   },
 ] as const;
 
-const versionTransitionDuration = 460;
+const versionTransitionDuration = 650;
 
 type ProductVersion = (typeof versions)[number];
 
@@ -33,15 +34,15 @@ type ProductCopyProps = {
 function ProductCopy({ version, index }: ProductCopyProps) {
   return (
     <div className="hero-copy">
-      <p className="overline">TENNIS COURT · LIVE SESSION</p>
+      <p className="overline">SATU TEMPAT UNTUK KESEHARIAN</p>
       <h1>
-        Own the
+        Semua urusanmu,
         <br />
-        <em>next point.</em>
+        <em>lebih sederhana.</em>
       </h1>
       <p className="hero-description">
-        Every rally starts with a choice. Step onto the court, find your
-        rhythm, and play the point in front of you.
+        Atur tugas harian, catat keuangan bulanan, jelajahi peta, dan kelola
+        kebutuhan sehari-hari dari satu tempat.
       </p>
       <div className="version-copy" aria-live="polite">
         <span>
@@ -57,34 +58,6 @@ function ProductCopy({ version, index }: ProductCopyProps) {
 export default function Home() {
   const [active, setActive] = useState(0);
   const [incoming, setIncoming] = useState<number | null>(null);
-  const [menuOpen, setMenuOpen] = useState(false);
-  const menuRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!menuOpen) {
-      return;
-    }
-
-    function closeMenuOnOutsideClick(event: MouseEvent) {
-      if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
-        setMenuOpen(false);
-      }
-    }
-
-    function closeMenuOnEscape(event: KeyboardEvent) {
-      if (event.key === "Escape") {
-        setMenuOpen(false);
-      }
-    }
-
-    document.addEventListener("mousedown", closeMenuOnOutsideClick);
-    document.addEventListener("keydown", closeMenuOnEscape);
-
-    return () => {
-      document.removeEventListener("mousedown", closeMenuOnOutsideClick);
-      document.removeEventListener("keydown", closeMenuOnEscape);
-    };
-  }, [menuOpen]);
 
   function changeVersion(direction = 1) {
     if (incoming !== null) {
@@ -135,51 +108,7 @@ export default function Home() {
         </div>
         <div className="scene-shade" aria-hidden="true" />
 
-        <header className="can-nav">
-          <a
-            className="can-logo"
-            href="#top"
-            aria-label="Courtline Tennis home"
-          >
-            <span>court</span>line
-          </a>
-          <span className="nav-tag">TENNIS COURT SESSIONS</span>
-          <div className="nav-menu-wrap" ref={menuRef}>
-            <button
-              className={`menu-button ${menuOpen ? "is-open" : ""}`}
-              type="button"
-              onClick={() => setMenuOpen((open) => !open)}
-              aria-label={menuOpen ? "Close menu" : "Open menu"}
-              aria-expanded={menuOpen}
-              aria-controls="main-menu"
-            >
-              <i />
-              <i />
-            </button>
-            {menuOpen && (
-              <nav className="main-menu" id="main-menu" aria-label="Main navigation">
-                <Link href="/" onClick={() => setMenuOpen(false)}>
-                  Courtline Tennis
-                </Link>
-                <Link href="/learn-more" onClick={() => setMenuOpen(false)}>
-                  Learn More
-                </Link>
-                <Link href="/maps" onClick={() => setMenuOpen(false)}>
-                  World Map
-                </Link>
-                <Link href="/todos" onClick={() => setMenuOpen(false)}>
-                  Todos
-                </Link>
-                <Link href="/finance" onClick={() => setMenuOpen(false)}>
-                  Keuangan
-                </Link>
-                <Link href="/login" onClick={() => setMenuOpen(false)}>
-                  Masuk
-                </Link>
-              </nav>
-            )}
-          </div>
-        </header>
+        <Header variant="home" />
 
         <section className="hero" id="top">
           <div
@@ -194,22 +123,21 @@ export default function Home() {
           </div>
           <div className="hero-action">
             <Link className="learn-more-button" href="/learn-more">
-              <span>LEARN MORE</span>
+              <span>JELAJAHI FITUR</span>
               <b>↗</b>
             </Link>
-            <small>EXPLORE THE COURT</small>
           </div>
         </section>
 
         <footer className="can-footer">
-          <div className="edition-picker" aria-label="Choose a court session">
+          <div className="edition-picker" aria-label="Choose a visual theme">
             {versions.map((version, index) => (
               <button
                 key={version.name}
                 className={index === active ? "selected" : ""}
                 type="button"
                 onClick={() => selectVersion(index)}
-                aria-label={`Show ${version.name}`}
+                aria-label={`Pilih ${version.name}`}
                 aria-pressed={index === active}
               >
                 <span className="picker-number">0{index + 1}</span>
@@ -218,7 +146,7 @@ export default function Home() {
             ))}
           </div>
           <span className="scroll-note">
-            CHOOSE YOUR SESSION <b>↗</b>
+            PILIH TAMPILAN
           </span>
           <nav className="footer-legal-links" aria-label="Informasi hukum">
             <Link href="/privacy">Kebijakan Privasi</Link>

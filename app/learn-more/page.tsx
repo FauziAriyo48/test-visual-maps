@@ -1,19 +1,30 @@
 import Link from "next/link";
+import Header from "../components/Header";
 
 const sessions = [
   {
     number: "01",
-    name: "Day Court",
+    name: "Daily Planning",
     description:
-      "Open skies, bright lines, and a first serve with plenty of room to breathe.",
-    bestFor: "BEST FOR · FRESH STARTS",
+      "Satukan tugas dan rencana harian agar lebih mudah fokus pada hal yang perlu dilakukan.",
+    bestFor: "UNTUK RUTINITAS HARIAN",
+    href: "/todos",
   },
   {
     number: "02",
-    name: "Night Court",
+    name: "Monthly Finances",
     description:
-      "Floodlights, cooler air, and the kind of rally that keeps going after sunset.",
-    bestFor: "BEST FOR · LATE MATCHES",
+      "Catat rekening, pemasukan, pengeluaran, dan jadwal pembayaran berulang dalam satu tempat.",
+    bestFor: "UNTUK RENCANA KEUANGAN BULANAN",
+    href: "/finance",
+  },
+  {
+    number: "03",
+    name: "Explore the Map",
+    description:
+      "Temukan tempat dan jelajahi peta saat kamu membutuhkan arah atau inspirasi.",
+    bestFor: "UNTUK MENJELAJAHI TEMPAT",
+    href: "/maps",
   },
 ] as const;
 
@@ -23,47 +34,40 @@ export default function LearnMorePage() {
       <div className="learn-image" aria-hidden="true" />
       <div className="learn-shade" aria-hidden="true" />
 
-      <header className="learn-nav">
-        <Link className="can-logo" href="/">
-          <span>court</span>line
-        </Link>
-        <span className="nav-tag">TENNIS COURT SESSIONS</span>
-        <Link className="back-link" href="/">
-          BACK TO COURT <b>↙</b>
-        </Link>
-      </header>
+      <Header variant="learn" />
 
       <section className="learn-content">
-        <p className="overline">THE COURTLINE GUIDE</p>
+        <p className="overline">LEBIH MUDAH MENJALANI KESEHARIAN</p>
         <h1>
-          Find your
+          Satu ruang untuk
           <br />
-          <em>rhythm.</em>
+          <em>hal penting.</em>
         </h1>
         <p className="learn-intro">
-          The court changes with the light, but the next point is always yours.
-          Choose a session, bring your focus, and let the rally begin.
+          CourtLine menyatukan fitur praktis untuk kebutuhan harian dan bulanan.
+          Pilih fitur yang kamu perlukan dan mulai dari satu tempat.
         </p>
 
         <div className="session-grid">
           {sessions.map((session) => (
-            <article key={session.number}>
+            <Link className="tool-card" href={session.href} key={session.number}>
               <span>{session.number}</span>
               <h2>{session.name}</h2>
               <p>{session.description}</p>
               <strong>{session.bestFor}</strong>
-            </article>
+              <span className="tool-card-arrow" aria-hidden="true">↗</span>
+            </Link>
           ))}
         </div>
 
         <Link className="learn-back-button" href="/">
-          RETURN TO THE COURT <b>↗</b>
+          KEMBALI KE COURTLINE <b>↗</b>
         </Link>
       </section>
 
       <footer className="learn-footer">
-        <span>COURTLINE TENNIS</span>
-        <span>PLAY THE POINT IN FRONT OF YOU</span>
+        <span>COURTLINE</span>
+        <span>FITUR PRAKTIS, SETIAP HARI</span>
       </footer>
     </main>
   );

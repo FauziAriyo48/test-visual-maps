@@ -3,8 +3,8 @@ import Link from "next/link";
 import Header from "../components/Header";
 
 export const metadata: Metadata = {
-  title: "Syarat dan Ketentuan | Courtline Tennis",
-  description: "Syarat penggunaan Courtline Tennis.",
+  title: "Syarat dan Ketentuan | CourtLine",
+  description: "Syarat penggunaan CourtLine.",
 };
 
 export default function TermsPage() {
@@ -14,11 +14,11 @@ export default function TermsPage() {
       <main className="flex-1 px-6 py-12">
         <article className="mx-auto max-w-3xl space-y-8 leading-7 text-white/80">
           <header className="space-y-3">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-amber-300">Courtline Tennis</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-amber-300">CourtLine</p>
             <h1 className="text-3xl font-bold text-white">Syarat dan Ketentuan</h1>
             <p className="text-sm text-white/55">Berlaku sejak: 28 Desember 2026</p>
             <p>
-              Dengan mengakses Courtline Tennis, Anda setuju menggunakan layanan sesuai syarat ini dan hukum
+              Dengan mengakses CourtLine, Anda setuju menggunakan layanan sesuai syarat ini dan hukum
               yang berlaku. Jika tidak setuju, hentikan penggunaan layanan.
             </p>
           </header>

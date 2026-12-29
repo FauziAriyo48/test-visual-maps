@@ -1,7 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import Header from "../components/Header";
 import type {
   Circle,
   CircleMarker,
@@ -391,15 +391,7 @@ export default function MapExplorer() {
 
   return (
     <main className="map-page">
-      <header className="map-nav">
-        <Link className="can-logo" href="/">
-          <span>court</span>line
-        </Link>
-        <span className="map-nav-title">WORLD MAP EXPLORER</span>
-        <Link className="map-back" href="/">
-          BACK TO COURT <b>↙</b>
-        </Link>
-      </header>
+      <Header variant="map" label="WORLD MAP EXPLORER" />
 
       <section className="map-shell">
         <div

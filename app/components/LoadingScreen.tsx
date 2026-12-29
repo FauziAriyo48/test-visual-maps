@@ -16,8 +16,8 @@ export default function LoadingScreen({ label }: LoadingScreenProps) {
         </div>
         <span className="loader-shadow" />
       </div>
-      <p className="loader-kicker">COURTLINE TENNIS</p>
-      <p className="loader-title">PREPARING THE COURT</p>
+      <p className="loader-kicker">COURTLINE</p>
+      <p className="loader-title">GETTING THINGS READY</p>
       <div className="loader-progress" aria-hidden="true">
         <span />
       </div>

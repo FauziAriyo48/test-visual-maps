@@ -1,17 +1,20 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Header from "./components/Header";
 
 export const metadata: Metadata = {
-  title: "Halaman Tidak Ditemukan | Courtline Tennis",
+  title: "Halaman Tidak Ditemukan | CourtLine",
   description: "Halaman yang Anda cari tidak ditemukan.",
 };
 
 export default function NotFound() {
   return (
-    <main className="flex min-h-dvh flex-1 items-center justify-center bg-[#101411] px-6 py-16 text-[#f4f1e9]">
-      <section className="flex w-full max-w-xl flex-col items-center text-center">
+    <div className="flex min-h-dvh flex-col bg-[#101411] text-[#f4f1e9]">
+      <Header />
+      <main className="flex flex-1 items-center justify-center px-6 py-16">
+        <section className="flex w-full max-w-xl flex-col items-center text-center">
         <p className="mb-4 text-xs font-bold uppercase tracking-[0.3em] text-[#f5d35d]">
-          Courtline Tennis
+          CourtLine
         </p>
         <p className="text-8xl font-semibold leading-none tracking-tight text-white sm:text-9xl">
           404
@@ -26,7 +29,8 @@ export default function NotFound() {
         >
           Kembali ke Beranda <span aria-hidden="true">↗</span>
         </Link>
-      </section>
-    </main>
+        </section>
+      </main>
+    </div>
   );
 }

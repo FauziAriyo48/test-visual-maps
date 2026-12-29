@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Courtline Tennis",
-  description: "Choose your session and play the point in front of you.",
+  title: "CourtLine | Everyday tools, all in one place",
+  description: "CourtLine brings together practical tools for daily plans, monthly finances, and exploring places.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -3,8 +3,8 @@ import Link from "next/link";
 import Header from "../components/Header";
 
 export const metadata: Metadata = {
-  title: "Kebijakan Privasi | Courtline Tennis",
-  description: "Kebijakan privasi Courtline Tennis dan cara data akun, transaksi, serta lokasi digunakan.",
+  title: "Kebijakan Privasi | CourtLine",
+  description: "Kebijakan privasi CourtLine dan cara data akun, transaksi, serta lokasi digunakan.",
 };
 
 export default function PrivacyPage() {
@@ -14,11 +14,11 @@ export default function PrivacyPage() {
       <main className="flex-1 px-6 py-12">
         <article className="mx-auto max-w-3xl space-y-8 leading-7 text-white/80">
           <header className="space-y-3">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-amber-300">Courtline Tennis</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-amber-300">CourtLine</p>
             <h1 className="text-3xl font-bold text-white">Kebijakan Privasi</h1>
             <p className="text-sm text-white/55">Terakhir diperbarui: 28 Desember 2026</p>
             <p>
-              Kebijakan ini menjelaskan informasi yang diproses ketika Anda menggunakan Courtline Tennis,
+              Kebijakan ini menjelaskan informasi yang diproses ketika Anda menggunakan CourtLine,
               termasuk fitur login, pencatatan keuangan pribadi, dan peta.
             </p>
           </header>
