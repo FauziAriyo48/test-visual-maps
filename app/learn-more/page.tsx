@@ -4,26 +4,26 @@ import Header from "../components/Header";
 const sessions = [
   {
     number: "01",
-    name: "Daily Planning",
+    name: "Rencana harian",
     description:
-      "Satukan tugas dan rencana harian agar lebih mudah fokus pada hal yang perlu dilakukan.",
-    bestFor: "UNTUK RUTINITAS HARIAN",
+      "Catat ide, susun daftar tugas, dan simpan hal penting di satu tempat.",
+    bestFor: "TUGAS & CATATAN",
     href: "/todos",
   },
   {
     number: "02",
-    name: "Monthly Finances",
+    name: "Keuangan bulanan",
     description:
-      "Catat rekening, pemasukan, pengeluaran, dan jadwal pembayaran berulang dalam satu tempat.",
-    bestFor: "UNTUK RENCANA KEUANGAN BULANAN",
+      "Pantau rekening, pemasukan, pengeluaran, dan jadwal pembayaran rutin.",
+    bestFor: "ANGGARAN & PEMBAYARAN",
     href: "/finance",
   },
   {
     number: "03",
-    name: "Explore the Map",
+    name: "Jelajahi peta",
     description:
-      "Temukan tempat dan jelajahi peta saat kamu membutuhkan arah atau inspirasi.",
-    bestFor: "UNTUK MENJELAJAHI TEMPAT",
+      "Lihat peta dunia, cari koordinat, dan temukan tempat yang ingin dijelajahi.",
+    bestFor: "PETA & LOKASI",
     href: "/maps",
   },
 ] as const;
@@ -37,15 +37,15 @@ export default function LearnMorePage() {
       <Header variant="learn" />
 
       <section className="learn-content">
-        <p className="overline">LEBIH MUDAH MENJALANI KESEHARIAN</p>
+        <p className="learn-kicker">KENALI COURTLINE</p>
         <h1>
-          Satu ruang untuk
+          Semua urusan,
           <br />
-          <em>hal penting.</em>
+          <em>satu ruang.</em>
         </h1>
         <p className="learn-intro">
-          CourtLine menyatukan fitur praktis untuk kebutuhan harian dan bulanan.
-          Pilih fitur yang kamu perlukan dan mulai dari satu tempat.
+          Alat sederhana untuk membantu keseharian: atur rencana, kelola uang,
+          dan jelajahi tempat tanpa berpindah-pindah aplikasi.
         </p>
 
         <div className="session-grid">
@@ -55,13 +55,13 @@ export default function LearnMorePage() {
               <h2>{session.name}</h2>
               <p>{session.description}</p>
               <strong>{session.bestFor}</strong>
-              <span className="tool-card-arrow" aria-hidden="true">↗</span>
+              <span className="tool-card-link">Buka fitur <span aria-hidden="true">↗</span></span>
             </Link>
           ))}
         </div>
 
         <Link className="learn-back-button" href="/">
-          KEMBALI KE COURTLINE <b>↗</b>
+          KEMBALI KE BERANDA <b>↗</b>
         </Link>
       </section>
 

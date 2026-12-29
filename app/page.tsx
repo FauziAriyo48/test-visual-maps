@@ -34,7 +34,6 @@ type ProductCopyProps = {
 function ProductCopy({ version, index }: ProductCopyProps) {
   return (
     <div className="hero-copy">
-      <p className="overline">SATU TEMPAT UNTUK KESEHARIAN</p>
       <h1>
         Semua urusanmu,
         <br />
